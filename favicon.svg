@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- OP_NET hexagon logo mark in brand cyan -->
+  <rect width="32" height="32" rx="7" fill="#050A14"/>
+  <polygon
+    points="16,4 26,10 26,22 16,28 6,22 6,10"
+    fill="none"
+    stroke="#00D4FF"
+    stroke-width="1.5"
+  />
+  <polygon
+    points="16,9 21,12 21,20 16,23 11,20 11,12"
+    fill="#00D4FF"
+    opacity="0.2"
+  />
+  <polygon
+    points="16,9 21,12 21,20 16,23 11,20 11,12"
+    fill="none"
+    stroke="#7B2FFF"
+    stroke-width="1"
+  />
+  <text
+    x="16" y="18"
+    text-anchor="middle"
+    font-family="monospace"
+    font-size="8"
+    font-weight="bold"
+    fill="#00D4FF"
+  >⬡</text>
+</svg>

@@ -1,0 +1,13 @@
+# railway.toml
+# Railway finds package.json at the repo root, runs npm ci + build automatically.
+# We only need to override the start command here.
+
+[build]
+builder      = "NIXPACKS"
+
+[deploy]
+startCommand       = "npm run preview"
+healthcheckPath    = "/"
+healthcheckTimeout = 30
+restartPolicyType  = "ON_FAILURE"
+restartPolicyMaxRetries = 3

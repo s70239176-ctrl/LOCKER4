@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend:
+    name: Build & Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install
+        run: npm install
+
+      - name: Build
+        run: npm run build
+        env:
+          VITE_LOCKER_ADDRESS:   bc1p_CI_PLACEHOLDER
+          VITE_MOTOSWAP_FACTORY: bc1p_CI_PLACEHOLDER
+          VITE_MOTOSWAP_ROUTER:  bc1p_CI_PLACEHOLDER
+          VITE_MOTOCHEF:         bc1p_CI_PLACEHOLDER
+          VITE_PAIR_MOTO_PILL:   bc1p_CI_PLACEHOLDER
+          VITE_PAIR_MOTO_BTC:    bc1p_CI_PLACEHOLDER
+          VITE_PAIR_PILL_BTC:    bc1p_CI_PLACEHOLDER
+          VITE_TOKEN_MOTO:       bc1p_CI_PLACEHOLDER
+          VITE_TOKEN_PILL:       bc1p_CI_PLACEHOLDER
+          VITE_NETWORK:          testnet
+
+      - name: Upload dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+
+  contract:
+    name: Contract — WASM Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: contract/package-lock.json
+
+      - name: Install
+        working-directory: contract
+        run: npm install
+
+      - name: Build
+        working-directory: contract
+        run: npm run build
+
+      - name: Upload WASM
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiquidityLocker-wasm
+          path: contract/dist/
+          retention-days: 30

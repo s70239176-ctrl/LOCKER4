@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta -->
+    <title>MotoSwap Liquidity Locker — OP_NET</title>
+    <meta name="description" content="Trustless LP token locker for MotoSwap on OP_NET. Permanent burn and timelocked release for MOTO-PILL and other OP_20 pairs." />
+    <meta name="theme-color" content="#050A14" />
+
+    <!-- Open Graph -->
+    <meta property="og:title"       content="MotoSwap Liquidity Locker" />
+    <meta property="og:description" content="Lock MotoSwap LP tokens on OP_NET — permanent burn or timelocked release." />
+    <meta property="og:type"        content="website" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Preconnect to Google Fonts (used by the app) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <style>
+      /* Prevent FOUC — match app background */
+      html, body, #root {
+        margin:     0;
+        padding:    0;
+        background: #050A14;
+        height:     100%;
+        overflow:   hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./src/main.jsx"></script>
+  </body>
+</html>
